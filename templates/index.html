@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header class="glass-card">
+            <div class="header-left">
+                <h1>📧 Email Dashboard</h1>
+                <p>Real-time email analytics and insights</p>
+            </div>
+            <div class="header-right">
+                <div class="user-profile-compact" id="user-profile">
+                    <h2>👤 User Profile</h2>
+                    <div class="profile-content">
+                        <p class="loading">Loading profile...</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="metrics-grid">
+            <div class="metric-card glass-card">
+                <h3>Total Emails</h3>
+                <p class="metric-value" id="total-count">-</p>
+            </div>
+            <div class="metric-card glass-card">
+                <h3>Arrived</h3>
+                <p class="metric-value" id="arrived-count">-</p>
+            </div>
+            <div class="metric-card glass-card">
+                <h3>Replied</h3>
+                <p class="metric-value" id="replied-count">-</p>
+            </div>
+            <div class="metric-card glass-card" id="pending-card">
+                <h3>Pending</h3>
+                <p class="metric-value" id="pending-count">-</p>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container glass-card">
+                <h2>Email Status Distribution</h2>
+                <canvas id="statusChart"></canvas>
+            </div>
+
+            <div class="chart-container glass-card">
+                <h2>Email Priority Distribution</h2>
+                <canvas id="priorityBarChart"></canvas>
+            </div>
+
+            <div class="chart-container glass-card">
+                <h2>Email Themes</h2>
+                <canvas id="themesChart"></canvas>
+            </div>
+
+            <div class="action-items glass-card">
+                <h2>⚡ Action Items</h2>
+                <div id="action-items-list">
+                    <p class="loading">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="error-message" class="error-card glass-card" style="display: none;">
+            <h3>⚠️ Error</h3>
+            <p id="error-text"></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>

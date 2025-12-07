@@ -1,0 +1,369 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a1a;
+    min-height: 100vh;
+    padding: 20px;
+    color: #ffffff;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Dark Card Effect */
+.glass-card {
+    background: #2a2a2a;
+    border-radius: 12px;
+    border: 1px solid #3a3a3a;
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    border-color: #B9EC2C;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header-left {
+    text-align: left;
+}
+
+.header-left h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.header-left p {
+    font-size: 1em;
+    color: #b0b0b0;
+}
+
+.header-right {
+    flex: 1;
+    max-width: 400px;
+    min-width: 300px;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.metric-card {
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    background: #2a2a2a;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    border-color: #B9EC2C;
+}
+
+.metric-card h3 {
+    font-size: 1em;
+    margin-bottom: 10px;
+    color: #b0b0b0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.metric-value {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Charts Grid */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    min-height: 300px;
+}
+
+.chart-container h2,
+.action-items h2 {
+    font-size: 1.3em;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #ffffff;
+}
+
+canvas {
+    max-height: 300px;
+}
+
+/* Action Items */
+.action-items {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.action-item {
+    background: #333;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #B9EC2C;
+    transition: border-color 0.3s ease;
+}
+
+.action-item:hover {
+    border-left-color: #B9EC2C;
+    background: #3a3a3a;
+}
+
+.action-item h4 {
+    margin-bottom: 5px;
+    font-size: 1.1em;
+    color: #ffffff;
+}
+
+.action-item .reason {
+    color: #B9EC2C;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+}
+
+.action-item .body {
+    font-size: 0.9em;
+    color: #b0b0b0;
+    line-height: 1.4;
+}
+
+.loading {
+    text-align: center;
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* Error Message */
+.error-card {
+    background: rgba(255, 0, 0, 0.2);
+    border-color: rgba(255, 0, 0, 0.4);
+    text-align: center;
+}
+
+.error-card h3 {
+    margin-bottom: 10px;
+}
+
+/* Scrollbar Styling */
+.action-items::-webkit-scrollbar {
+    width: 8px;
+}
+
+.action-items::-webkit-scrollbar-track {
+    background: #2a2a2a;
+    border-radius: 10px;
+}
+
+.action-items::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+    border-radius: 10px;
+}
+
+.action-items::-webkit-scrollbar-thumb:hover {
+    background: #B9EC2C;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-left h1 {
+        font-size: 2em;
+    }
+
+    .header-right {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .metric-value {
+        font-size: 2em;
+    }
+}
+
+/* User Profile */
+.user-profile-compact {
+    background: #2a2a2a;
+    border-radius: 12px;
+    border: 1px solid #3a3a3a;
+    padding: 20px;
+    transition: border-color 0.3s ease;
+}
+
+.user-profile-compact:hover {
+    border-color: #B9EC2C;
+}
+
+.user-profile-compact h2 {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    color: #ffffff;
+    border-bottom: 1px solid #3a3a3a;
+    padding-bottom: 10px;
+}
+
+.profile-content {
+    padding: 0;
+}
+
+.profile-compact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-compact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #333;
+}
+
+.profile-compact-item:last-child {
+    border-bottom: none;
+}
+
+.profile-label {
+    font-size: 0.85em;
+    color: #b0b0b0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.profile-value {
+    font-size: 0.95em;
+    font-weight: 500;
+    color: #ffffff;
+    text-align: right;
+}
+
+/* Notification Icon */
+.notification-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5em;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.notification-tooltip {
+    display: none;
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: rgba(0, 0, 0, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 12px;
+    min-width: 250px;
+    max-width: 320px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.notification-icon:hover .notification-tooltip {
+    display: block;
+}
+
+.tooltip-header {
+    font-weight: bold;
+    font-size: 0.95em;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    color: #B9EC2C;
+}
+
+.tooltip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tooltip-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 0.85em;
+    line-height: 1.4;
+}
+
+.tooltip-item strong {
+    color: #B9EC2C;
+}
+
+.metric-card {
+    position: relative;
+}
+
+/* Scrollbar for tooltip */
+.notification-tooltip::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notification-tooltip::-webkit-scrollbar-track {
+    background: #2a2a2a;
+    border-radius: 10px;
+}
+
+.notification-tooltip::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+    border-radius: 10px;
+}
+
+.notification-tooltip::-webkit-scrollbar-thumb:hover {
+    background: #B9EC2C;
+}
